@@ -340,3 +340,7 @@ td.gain { color: var(--accent-dark); font-weight: 600; }
 }
 
 .current-grid.is-single { grid-template-columns: minmax(0, 560px); }
+
+/* Portrait */
+.portrait { display: block; width: 148px; height: 148px; object-fit: cover; border-radius: 12px; border: 1px solid var(--panel-rule); box-shadow: 8px 9px 0 -1px #e0e5da; margin-bottom: 30px; }
+@media (max-width: 760px) { .portrait { width: 116px; height: 116px; margin-bottom: 24px; } }
