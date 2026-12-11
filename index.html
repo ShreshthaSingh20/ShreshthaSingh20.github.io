@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shreshtha Singh | Senior AI Scientist, Qure.ai | IIT Bombay</title>
+<meta name="description" content="Shreshtha Singh is a Senior AI Scientist at Qure.ai working on diffusion models, vision-language models, and self-supervised learning for chest X-ray and CT interpretation.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="nav-shell">
+    <a class="wordmark" href="#top">Shreshtha Singh <span>Research</span></a>
+    <nav aria-label="Primary">
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#background">Background</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-cv" href="assets/Shreshtha_Singh_Resume.pdf">CV <span class="file-label">PDF</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ───────── Hero ───────── -->
+  <section class="hero" id="top">
+    <div class="hero-primary">
+      <p class="eyebrow">Generative models · Medical imaging AI</p>
+      <h1>Shreshtha Singh<span class="name-period">.</span></h1>
+      <p class="position">Senior AI Scientist <span>·</span> Qure.ai</p>
+      <p class="research-lead">Diffusion models. Vision-language models. Chest imaging.</p>
+      <div class="introduction">
+        <p>I build models that read chest X-rays and CT scans. My recent work spans controllable diffusion-based synthesis of lung nodules, CT report generation with vision-language models, and unsupervised pathology localization using foundation-model embeddings.</p>
+        <p>At Qure.ai, I work across data generation, model training, reinforcement-learning post-training, and lung cancer detection from chest radiographs.</p>
+      </div>
+      <div class="hero-actions">
+        <a class="button-primary" href="#research">Explore my research</a>
+        <a class="button-secondary" href="assets/Shreshtha_Singh_Resume.pdf">Download CV <span class="file-label">PDF</span></a>
+      </div>
+      <ul class="profile-links">
+        <li><a href="https://github.com/ShreshthaSingh20">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/shreshtha-singh-b786b0178/">LinkedIn</a></li>
+        <li><a href="https://arxiv.org/abs/2603.01659">arXiv</a></li>
+        <li><a href="mailto:shreshtha.jbp2000@gmail.com">Email</a></li>
+      </ul>
+    </div>
+
+    <aside class="research-map" aria-labelledby="map-title">
+      <div class="map-heading">
+        <p class="eyebrow">Research overview</p>
+        <span>2026</span>
+      </div>
+      <p class="map-title" id="map-title">Four connected lines of work.</p>
+      <div class="map-entries">
+        <a class="map-entry" href="#nodule-synthesis">
+          <span class="map-category">Synthetic data</span>
+          <strong>Nodule synthesis</strong>
+          <span class="map-method">Mask-conditioned diffusion with composable LoRA adapters</span>
+          <span class="map-data">Chest X-rays <span>/</span> MIDL 2026</span>
+        </a>
+        <a class="map-entry" href="#current-work">
+          <span class="map-category">Report generation</span>
+          <strong>CT vision-language models</strong>
+          <span class="map-method">3D CT encoders with a Qwen-based LLM, trained with SFT and GRPO</span>
+          <span class="map-data">Chest CT <span>/</span> In progress</span>
+        </a>
+        <a class="map-entry" href="#lung-cancer">
+          <span class="map-category">Detection</span>
+          <strong>Lung cancer detection</strong>
+          <span class="map-method">Nodule segmentation and malignancy-risk models, trained with synthetic nodules</span>
+          <span class="map-data">Chest X-rays <span>/</span> Swin <span>/</span> EfficientNet</span>
+        </a>
+        <a class="map-entry" href="#anomaly">
+          <span class="map-category">Anomaly localization</span>
+          <strong>Unsupervised CT segmentation</strong>
+          <span class="map-method">Dense foundation-model embeddings with normalizing-flow density modeling</span>
+          <span class="map-data">DINO <span>/</span> MAE <span>/</span> V-JEPA</span>
+        </a>
+      </div>
+      <p class="map-footnote">Methods, datasets, and measured results below.</p>
+    </aside>
+
+    <div class="affiliation-strip">
+      <p><span>Current</span><strong>Qure.ai</strong><br>Senior AI Scientist</p>
+      <p><span>Education</span><strong>IIT Bombay</strong><br>Dual Degree · B.Tech + M.Tech · 2018–2023</p>
+      <p><span>Academic profile</span>B.Tech in Electrical Engineering and M.Tech in Communication and Signal Processing, Indian Institute of Technology Bombay. Master's thesis on computational pathology with Prof. Amit Sethi.</p>
+    </div>
+  </section>
+
+  <!-- ───────── Selected research ───────── -->
+  <section class="section" id="research">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Methods &amp; evidence</p>
+        <h2>Selected research</h2>
+      </div>
+      <p class="section-note">Published work and research projects. Each entry includes its method, evaluation, and the scope of its results.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter research">
+      <button class="chip is-active" data-filter="all" aria-pressed="true">All research</button>
+      <button class="chip" data-filter="generation" aria-pressed="false">Generation</button>
+      <button class="chip" data-filter="detection" aria-pressed="false">Detection</button>
+      <button class="chip" data-filter="representation" aria-pressed="false">Representations</button>
+      <span class="filter-count" id="filter-count" aria-live="polite">6 projects</span>
+    </div>
+
+    <!-- Paper 1 -->
+    <article class="paper" id="nodule-synthesis" data-tags="generation detection">
+      <div class="paper-meta">
+        <span class="tag tag-strong">Joint first author · MIDL 2026</span>
+        <span>Synthetic data generation · Peer-reviewed paper</span>
+        <span class="paper-date">PMLR 315:3986–4009 · arXiv:2603.01659</span>
+      </div>
+      <h3>A Diffusion-Driven Fine-Grained Nodule Synthesis Framework for Enhanced Lung Nodule Detection from Chest Radiographs</h3>
+      <p class="authors"><strong>Shreshtha Singh*</strong>, Aryan Goyal*, Ashish Mittal, Manoj Tadepalli, Piyush Kumar, Preetham Putha. <em>*Equal contribution.</em></p>
+      <ul class="paper-links">
+        <li><a href="https://proceedings.mlr.press/v315/singh26a.html">Proceedings</a></li>
+        <li><a href="https://arxiv.org/abs/2603.01659">arXiv</a></li>
+        <li><a href="https://arxiv.org/pdf/2603.01659">PDF</a></li>
+        <li><a href="https://openreview.net/forum?id=7DL7cu8Ui8">OpenReview</a></li>
+        <li><a href="https://github.com/shreshthasingh00/Nodule-Crafter-Diffusion-driven-Nodule-synthesis-on-CXR">Code</a></li>
+      </ul>
+
+      <div class="paper-body">
+        <div class="paper-text">
+          <p>Nodule detectors need training data that covers the full range of size, texture, and boundary, and such data is costly to assemble. We propose a diffusion framework that synthesizes nodules on chest X-rays with fine-grained control. A DiT-XL/2 backbone is trained with nodule-mask conditioning for size and shape. Separate LoRA adapters then control calcification, border regularity, texture homogeneity, and subtlety.</p>
+          <p>Because real nodules combine characteristics, we study adapter merging and identify two failure modes: overlapping attention regions and non-orthogonal parameter spaces. A Frobenius-norm orthogonality loss during composition training makes the adapters compatible for merging.</p>
+        </div>
+        <dl class="stats">
+          <div><dt>1.2M</dt><dd>Chest X-rays in the in-house dataset</dd></div>
+          <div><dt>80<small>%</small></dt><dd>Synthetic nodules judged real by radiologists</dd></div>
+          <div><dt>0.902</dt><dd>JSRT AUC, up from 0.856 with real data only</dd></div>
+        </dl>
+      </div>
+
+      <details class="evidence" open>
+        <summary><span>Explore methods &amp; results</span><span class="summary-note">Pipeline · benchmarks · evaluation scope</span></summary>
+
+        <div class="evidence-grid">
+          <figure class="pipeline">
+            <ol>
+              <li><span class="step">Stage 1</span><strong>Base model</strong><span>Pre-train DiT-XL/2 on 2M chest X-ray patches</span></li>
+              <li><span class="step">Stage 2</span><strong>Nodule fine-tuning</strong><span>Nodule-centered patches with binary masks for localized synthesis</span></li>
+              <li><span class="step">Stage 3.1</span><strong>Characteristic LoRAs</strong><span>One adapter each for calcification, border, homogeneity, subtlety; backbone frozen</span></li>
+              <li><span class="step">Stage 3.2</span><strong>Orthogonal merge</strong><span>Jointly train selected adapters with an orthogonality regularizer</span></li>
+            </ol>
+            <figcaption>Three-stage training pipeline, summarized from Fig. 3 of the paper.</figcaption>
+          </figure>
+
+          <div class="chart-card">
+            <p class="chart-title">Downstream nodule classification</p>
+            <p class="chart-sub">AUC of a Swin-Tiny + U-Net++ detector trained on 10k real nodules plus synthetic nodules · higher is better</p>
+            <div id="auc-chart" class="chart" role="img" aria-label="Line chart of detector AUC against number of synthetic nodules added, for three test sets. Values are in the table below."></div>
+            <details class="table-toggle">
+              <summary>View as table</summary>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th scope="col">Training data</th><th scope="col">In-house</th><th scope="col">JSRT</th><th scope="col">ChestX-ray14</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">10k real</th><td>0.9705</td><td>0.8560</td><td>0.9008</td></tr>
+                    <tr><th scope="row">+ 2k synthetic</th><td>0.9788</td><td>0.8639</td><td>0.9168</td></tr>
+                    <tr><th scope="row">+ 4k synthetic</th><td>0.9780</td><td>0.8780</td><td>0.9245</td></tr>
+                    <tr><th scope="row">+ 6k synthetic</th><td>0.9802</td><td>0.8940</td><td>0.9315</td></tr>
+                    <tr><th scope="row">+ 8k synthetic</th><td>0.9796</td><td>0.8864</td><td>0.9341</td></tr>
+                    <tr><th scope="row">+ 10k synthetic</th><td>0.9801</td><td>0.9023</td><td>0.9318</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+            <p class="source-note">Source: Table 3 of the paper. Classification AUC on three test sets.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <caption>Radiologist verification of characteristic control · majority agreement across three radiologists</caption>
+            <thead><tr><th scope="col">Nodule characteristic</th><th scope="col">Agreement</th><th scope="col">FID, CFG control</th><th scope="col">FID, LoRA control</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Calcification</th><td>80%</td><td>15.87</td><td>2.29</td></tr>
+              <tr><th scope="row">Regular border</th><td>90%</td><td>4.04</td><td>1.96</td></tr>
+              <tr><th scope="row">Irregular border</th><td>100%</td><td>4.19</td><td>2.90</td></tr>
+              <tr><th scope="row">Homogeneous texture</th><td>90%</td><td>8.48</td><td>5.71</td></tr>
+              <tr><th scope="row">Inhomogeneous texture</th><td>100%</td><td>12.58</td><td>8.13</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source-note">Sources: Table 2 and Table 13 of the paper. FID: lower is better. CFG: classifier-free guidance.</p>
+
+        <div class="table-wrap table-gap">
+          <table>
+            <caption>Characteristic-level detection with synthetic nodules · IoU on the in-house test set · higher is better</caption>
+            <thead><tr><th scope="col">Characteristic</th><th scope="col">5k real</th><th scope="col">5k real + 2k synthetic</th><th scope="col">Change</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Nodule</th><td>0.2696</td><td>0.3002</td><td class="gain">+0.0306</td></tr>
+              <tr><th scope="row">Calcification</th><td>0.2879</td><td>0.3199</td><td class="gain">+0.0320</td></tr>
+              <tr><th scope="row">Regular border</th><td>0.2941</td><td>0.3301</td><td class="gain">+0.0360</td></tr>
+              <tr><th scope="row">Irregular border</th><td>0.2733</td><td>0.3080</td><td class="gain">+0.0347</td></tr>
+              <tr><th scope="row">Homogeneous texture</th><td>0.2695</td><td>0.3050</td><td class="gain">+0.0355</td></tr>
+              <tr><th scope="row">Inhomogeneous texture</th><td>0.2706</td><td>0.2963</td><td class="gain">+0.0257</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source-note">Source: Table 4 of the paper. A Swin-Tiny encoder with a multi-head classifier for all radiological characteristics, trained with and without characteristic-specific synthetic nodules.</p>
+        <p class="scope"><strong>Scope.</strong> Gains plateau or dip slightly beyond an optimal amount of synthetic data. Composing adapters can fail on some out-of-distribution combinations, and merging is evaluated for two characteristics at a time.</p>
+      </details>
+    </article>
+
+    <!-- Lung cancer detection -->
+    <article class="paper" id="lung-cancer" data-tags="detection">
+      <div class="paper-meta">
+        <span class="tag">Qure.ai · 2023 – present</span>
+        <span>Chest radiography · Detection models</span>
+        <span class="paper-date">Related: MIDL 2026 paper</span>
+      </div>
+      <h3>Lung Cancer Detection from Chest Radiographs</h3>
+      <div class="paper-body paper-body-wide">
+        <div class="paper-text">
+          <p>I work on early-stage lung cancer diagnosis from chest X-rays, training models that find pulmonary nodules and assess how suspicious they are. The nodule synthesis work above grew out of this project: its synthetic nodules are used to train these detectors.</p>
+        </div>
+      </div>
+      <ol class="loop">
+        <li>
+          <span class="step">Detect</span>
+          <strong>Nodule segmentation</strong>
+          <span>Swin and EfficientNet architectures trained to localize and segment pulmonary nodules on chest radiographs.</span>
+        </li>
+        <li>
+          <span class="step">Characterize</span>
+          <strong>Malignancy risk</strong>
+          <span>Prediction of nodule characteristics to identify high-risk malignant nodules for early-stage diagnosis.</span>
+        </li>
+        <li class="is-accent">
+          <span class="step">Improve</span>
+          <strong>Synthetic nodule augmentation</strong>
+          <span>Adding diffusion-generated nodules with controlled shape, location, and texture to the training data raised detection AUC from 0.856 to 0.902 on JSRT and from 0.901 to 0.932 on ChestX-ray14.</span>
+        </li>
+      </ol>
+    </article>
+
+    <!-- Anomaly localization -->
+    <article class="paper" id="anomaly" data-tags="representation detection">
+      <div class="paper-meta">
+        <span class="tag">Qure.ai · 2023 – present</span>
+        <span>Medical CT · Unsupervised anomaly localization</span>
+        <span class="paper-date">DINO · MAE · V-JEPA · Normalizing flows</span>
+      </div>
+      <h3>Unsupervised Pathology Segmentation in CT with Foundation-Model Embeddings</h3>
+      <div class="paper-body paper-body-wide">
+        <div class="paper-text">
+          <p>Pixel-level pathology labels for CT are expensive to collect. I developed an unsupervised segmentation framework that treats pathology as an anomaly: it localizes abnormal regions from the density of foundation-model features, without segmentation labels.</p>
+        </div>
+      </div>
+      <ol class="loop">
+        <li>
+          <span class="step">Embed</span>
+          <strong>Dense features</strong>
+          <span>Dense embeddings of CT scans from self-supervised foundation models: DINO, MAE, and V-JEPA.</span>
+        </li>
+        <li>
+          <span class="step">Model</span>
+          <strong>Density estimation</strong>
+          <span>Normalizing flows model the density of those embeddings.</span>
+        </li>
+        <li>
+          <span class="step">Localize</span>
+          <strong>Anomaly maps</strong>
+          <span>Density estimates are used to localize anomalies, giving pathology segmentation without pixel-level supervision.</span>
+        </li>
+      </ol>
+    </article>
+
+    <!-- Paper 2 -->
+    <article class="paper" id="msk" data-tags="detection">
+      <div class="paper-meta">
+        <span class="tag">Co-author · ECR 2024</span>
+        <span>Musculoskeletal radiography · Scientific exhibit</span>
+        <span class="paper-date">Poster C-24273 · DOI 10.26044/ecr2024/C-24273</span>
+      </div>
+      <h3>Advanced Deep Learning Technique for Classification of Musculoskeletal Abnormalities: A Focus on Fractures, Lesions, Osteopenia, Osteoarthritis, and Dislocations in Radiographic Imaging</h3>
+      <p class="authors">S. Sahil, <strong>S. Singh</strong>, S. Tanamala, M. Tadepalli, R. K. Kushawaha, R. Agrawal, D. H. Varatharajan.</p>
+      <ul class="paper-links">
+        <li><a href="https://epos.myesr.org/poster/esr/ecr2024/C-24273">Poster</a></li>
+        <li><a href="https://dx.doi.org/10.26044/ecr2024/C-24273">DOI</a></li>
+      </ul>
+
+      <div class="paper-body">
+        <div class="paper-text">
+          <p>Separating normal from abnormal musculoskeletal X-rays quickly matters in emergency rooms. This work trains a single network, with an EfficientNetV2 encoder and SpinalNet classification heads, to detect five conditions: fractures, lesions, osteopenia, osteoarthritis, and dislocations.</p>
+          <p>The work began during my internship at Qure.ai, which led to a pre-placement offer. Related work on fracture detection and localization across 17 anatomical regions used U-Net++ architectures trained on more than 1.5M X-rays.</p>
+        </div>
+        <dl class="stats">
+          <div><dt>386K</dt><dd>Training radiographs</dd></div>
+          <div><dt>56K</dt><dd>Held-out test radiographs</dd></div>
+          <div><dt>&gt;0.90</dt><dd>AUC across all five conditions</dd></div>
+        </dl>
+      </div>
+
+      <details class="evidence">
+        <summary><span>Explore methods &amp; results</span><span class="summary-note">Per-condition performance</span></summary>
+        <div class="table-wrap">
+          <table>
+            <caption>Test-set performance on 56,609 annotated radiographs · higher is better</caption>
+            <thead><tr><th scope="col">Condition</th><th scope="col">AUC</th><th scope="col">Sensitivity</th><th scope="col">Specificity</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Osteoarthritis</th><td>0.9504</td><td>0.8969</td><td>0.8968</td></tr>
+              <tr><th scope="row">Osteopenia</th><td>0.9465</td><td>0.8937</td><td>0.8937</td></tr>
+              <tr><th scope="row">Lesions</th><td>0.9135</td><td>0.9008</td><td>0.8982</td></tr>
+              <tr><th scope="row">Dislocations</th><td>0.9066</td><td>0.8585</td><td>0.8571</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source-note">Source: results section of the <a href="https://epos.myesr.org/poster/esr/ecr2024/C-24273">ECR 2024 poster</a>, which also reports fracture performance.</p>
+      </details>
+    </article>
+
+    <!-- Paper 3 -->
+    <article class="paper" id="thesis" data-tags="representation">
+      <div class="paper-meta">
+        <span class="tag">Master's thesis · IIT Bombay</span>
+        <span>Computational pathology · Thesis report</span>
+        <span class="paper-date">2022–2023 · Guide: Prof. Amit Sethi</span>
+      </div>
+      <h3>Hierarchical Multiple Instance Learning for Metastasis Classification in Whole Slide Images</h3>
+      <p class="authors"><strong>Shreshtha Singh</strong>. Dual Degree Project, Department of Electrical Engineering.</p>
+      <ul class="paper-links">
+        <li><a href="https://drive.google.com/file/d/1fnqQO_sev0Z92NoIdMSFJ8F1f6x_JfQ6/view">Thesis report</a></li>
+      </ul>
+
+      <div class="paper-body">
+        <div class="paper-text">
+          <p>Whole slide images are too large to process at full resolution. I developed a two-stage hierarchical multiple instance learning model that classifies slides across multiple resolutions, with the aim of reducing memory and compute.</p>
+          <p>The thesis explores probabilistic sampling and annealing for patch selection, so that regions of interest found at low resolution transfer to higher resolutions.</p>
+        </div>
+        <dl class="stats">
+          <div><dt>5</dt><dd>Whole-slide-image datasets evaluated</dd></div>
+          <div><dt>+6.75<small>%</small></dt><dd>Best weighted-F1 gain over differential MIL baselines</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <!-- Paper 4 -->
+    <article class="paper" id="optical" data-tags="representation">
+      <div class="paper-meta">
+        <span class="tag">Research internship · UCC, Ireland</span>
+        <span>Optical communication · Representation learning</span>
+        <span class="paper-date">Summer 2021 · Guide: Cleitus Antony</span>
+      </div>
+      <h3>Deep Learning for Optical Impairment Detection from Eye Diagrams</h3>
+      <div class="paper-body">
+        <div class="paper-text">
+          <p>I trained a CNN autoencoder to reconstruct eye diagrams and learn compact features of optical signals, then applied transfer learning with a lightweight classifier on those features to detect optical impairments.</p>
+        </div>
+        <dl class="stats">
+          <div><dt>98.45<small>%</small></dt><dd>Accuracy with the pretrained encoder</dd></div>
+          <div><dt>78.1<small>%</small></dt><dd>Accuracy when trained from scratch</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <!-- Current work -->
+    <div class="current" id="current-work">
+      <p class="eyebrow">In progress at Qure.ai</p>
+      <h3 class="current-title">Current directions</h3>
+      <div class="current-grid is-single">
+        <div>
+          <span class="map-category">Report generation</span>
+          <h4>CT report-generation VLM</h4>
+          <p>Integrating pretrained 3D CT vision encoders with a Qwen-based LLM. Training combines supervised fine-tuning with GRPO-based reinforcement learning, with rewards for clinical findings and report quality.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── Publications ───────── -->
+  <section class="section" id="publications">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Research record</p>
+        <h2>Publications &amp; patents</h2>
+      </div>
+    </div>
+
+    <div class="record">
+      <h3>Peer-reviewed papers</h3>
+      <ul>
+        <li><a href="https://proceedings.mlr.press/v315/singh26a.html">A Diffusion-Driven Fine-Grained Nodule Synthesis Framework for Enhanced Lung Nodule Detection from Chest Radiographs.</a> <span>Medical Imaging with Deep Learning (MIDL), 2026 · PMLR 315:3986–4009 · Joint first author</span></li>
+      </ul>
+    </div>
+    <div class="record">
+      <h3>Conference abstracts</h3>
+      <ul>
+        <li><a href="https://epos.myesr.org/poster/esr/ecr2024/C-24273">Advanced Deep Learning Technique for Classification of Musculoskeletal Abnormalities.</a> <span>European Congress of Radiology (ECR), 2024 · Poster C-24273</span></li>
+      </ul>
+    </div>
+    <div class="record">
+      <h3>Under review</h3>
+      <ul>
+        <li>Fracture detection and localization across 17 anatomical regions on radiographs. <span>Submitted to The Lancet · AUC &gt; 0.92 in internal and external validation</span></li>
+      </ul>
+    </div>
+    <div class="record">
+      <h3>Patents</h3>
+      <ul>
+        <li>Synthetic frontal chest X-rays generated from chest CT scans using Beer–Lambert projection. <span>Granted patent · Qure.ai</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ───────── Background ───────── -->
+  <section class="section" id="background">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Appointments</p>
+        <h2>Research background</h2>
+      </div>
+      <p class="section-note">My broader interests include self-supervised learning, reinforcement learning for post-training, and generative models for data-scarce problems.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-row">
+        <div class="timeline-when"><strong>Qure.ai</strong><span>Autumn 2023 – present</span></div>
+        <div class="timeline-what">
+          <p><strong>Senior AI Scientist.</strong> CT report-generation VLMs, diffusion-based nodule synthesis, and unsupervised CT pathology segmentation.</p>
+          <p>Lung cancer diagnosis from chest radiographs: Swin and EfficientNet models for nodule segmentation, characteristic prediction, and identifying high-risk malignant nodules.</p>
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="timeline-when"><strong>Qure.ai</strong><span>Summer 2022</span></div>
+        <div class="timeline-what">
+          <p><strong>AI Scientist Intern.</strong> Musculoskeletal X-ray classification and fracture localization. Received a pre-placement offer.</p>
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="timeline-when"><strong>IIT Bombay</strong><span>2022 – 2023</span></div>
+        <div class="timeline-what">
+          <p><strong>Master's thesis</strong> with Prof. Amit Sethi. Hierarchical multiple instance learning for metastasis classification in whole slide images.</p>
+          <p><strong>Teaching Assistant</strong>, Image Processing, Department of Electrical Engineering. Tutorials, grading, and invigilation for more than 200 students.</p>
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="timeline-when"><strong>University College Cork</strong><span>Summer 2021</span></div>
+        <div class="timeline-what">
+          <p><strong>Research Intern</strong> with Cleitus Antony. Deep learning for optical communication systems.</p>
+        </div>
+      </div>
+    </div>
+    <p class="more">Full experience and background in my <a href="assets/Shreshtha_Singh_Resume.pdf">CV (PDF)</a>.</p>
+
+    <div class="two-col">
+      <div class="card">
+        <p class="eyebrow">Academic background</p>
+        <h3 class="card-title">Education</h3>
+        <p class="card-lead">IIT Bombay <span>2018 – 2023</span></p>
+        <p>Interdisciplinary Dual Degree<br>B.Tech in Electrical Engineering · M.Tech in Communication and Signal Processing</p>
+        <p class="muted">Indian Institute of Technology Bombay · CPI 8.36 / 10</p>
+      </div>
+      <div class="card">
+        <p class="eyebrow">Toolkit</p>
+        <h3 class="card-title">Technical skills</h3>
+        <dl class="skills">
+          <div><dt>ML &amp; GenAI</dt><dd>Computer vision, VLMs, Qwen-VL, diffusion models, self-supervised learning, SFT, GRPO, RL</dd></div>
+          <div><dt>Frameworks</dt><dd>PyTorch, Hugging Face Transformers, ms-swift, OpenCV, multi-GPU training</dd></div>
+          <div><dt>Programming</dt><dd>Python, C++, NumPy, pandas, Git</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── Contact ───────── -->
+  <section class="contact" id="contact">
+    <p class="eyebrow">Contact</p>
+    <h2>Let’s discuss research.</h2>
+    <p>For collaborations and opportunities in generative modeling, vision-language models, and medical imaging AI.</p>
+    <a class="contact-mail" href="mailto:shreshtha.jbp2000@gmail.com">shreshtha.jbp2000@gmail.com</a>
+    <ul class="profile-links">
+      <li><a href="https://www.linkedin.com/in/shreshtha-singh-b786b0178/">LinkedIn</a></li>
+      <li><a href="https://github.com/ShreshthaSingh20">GitHub</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>Shreshtha Singh · Senior AI Scientist, Qure.ai</p>
+  <p>Updated December 2026 · <a href="#top">Back to top</a></p>
+</footer>
+</body>
+</html>
